@@ -18,7 +18,7 @@ void statuschange(char username[]){
             if(fp) fclose(fp);
             if(fp2) fclose(fp2);
             printf("Write failed.\n");
-            getchar();
+            backmenu();
             return;
         }
         int a = fprintf(fp,"%s %d\n",username,re);
@@ -26,9 +26,9 @@ void statuschange(char username[]){
         int x = fclose(fp), y = fclose(fp2);
         if(a < 0 || b < 0 || x || y) printf("场馆已锁定，记录写入失败\n");
         else printf("场馆可用，预定成功\nStadium available, reservation done.\n");
-        getchar();
-        exit(0);
+        backmenu();
+        return;
     }
     else printf("场馆不可用，预定失败\nStadium unavailable, reservation cancel.\n");
-    getchar();
+    backmenu();
 }

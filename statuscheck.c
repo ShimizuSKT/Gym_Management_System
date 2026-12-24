@@ -45,7 +45,7 @@ void statuscheck(){
         }
         printf("\n");
     }
-    getchar();
+    backmenu();
 
     return ;
 }

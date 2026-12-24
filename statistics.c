@@ -5,7 +5,7 @@ void statistics(){
     if(num < 0 || !fp){
         if(fp) fclose(fp);
         printf("File error.\n");
-        getchar();
+        backmenu();
         return;
     }
     // 旧版第一行的编号全挤在一起，按mem.txt核对，后面的一行一个
@@ -37,11 +37,11 @@ void statistics(){
         if(!ok) break;
     }
     fclose(fp);
-    if(!ok){printf("statistics.txt and mem.txt do not match.\n"); getchar(); return;}
+    if(!ok){printf("statistics.txt and mem.txt do not match.\n"); backmenu(); return;}
     rep(i, 1, num){
         printf("第%d体育馆，预定总数：%d\n", i, tot[i]);
         printf("Stadium No.%d，Total Reservation Number：%d\n", i, tot[i]);
     }
-    getchar();
+    backmenu();
     return ;
 }

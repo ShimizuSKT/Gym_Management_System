@@ -74,7 +74,7 @@ int main()
         system("cls");
         if(functionselect >= 3 && functionselect <= 6 && !admincheck(username)){
             printf("仅限管理员使用\nAdmin only.\n");
-            getchar();
+            backmenu();
             continue;
         }
         switch (functionselect) // 接下来是各功能模块函数
@@ -105,7 +105,7 @@ int main()
             break;
         default:
             printf("不存在此功能\nFunction not exist.\n");
-            getchar();
+            backmenu();
             break;
         }
 

@@ -16,5 +16,5 @@ void stadiumadd(){
         else printf("Write failed.\n");
     }
     else printf("Invalid operation or stadium limit reached.\n");
-    getchar();
+    backmenu();
 }

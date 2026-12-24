@@ -49,6 +49,6 @@ void debug()
         case 4: statistics(); break;
         case 5: logread(); break;
         case 6: announcementmanage(); break;
-        default: printf("Function not exist.\n"); getchar();
+        default: printf("Function not exist.\n"); backmenu();
     }
 }

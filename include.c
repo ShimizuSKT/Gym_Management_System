@@ -22,9 +22,16 @@ int readline1(char str[], int n){
     str[i] = 0;
     return 1;
 }
+void backmenu(){
+    char temp[64];
+    printf("\n按回车返回菜单\nPress Enter to return.\n");
+    readline1(temp,64);
+}
 int readnum(){
     char str[64], *p;
-    if(!readline1(str, 64)) return -1;
+    do{
+        if(!readline1(str, 64)) return -1;
+    }while(!str[0]);
     errno = 0;
     long x = strtol(str, &p, 10);
     if(errno || p == str || *p || x < 0 || x > INT_MAX) return -1;

@@ -15,9 +15,9 @@ void announcementmanage()
 		FILE *fp;
 		printf("请输入你需要添加的内容\n");
 		printf("Please enter the announcement.\n");
-		if(!readline1(content, sizeof(content))){printf("Too long\n"); getchar(); return;}
+		if(!readline1(content, sizeof(content))){printf("Too long\n"); backmenu(); return;}
         fp = fopen("filen.txt","a");
-        if(!fp){printf("cannot open file\n"); getchar(); return;}
+        if(!fp){printf("cannot open file\n"); backmenu(); return;}
 		fprintf(fp,"\n");
 		fputs(content,fp);
 		printf("内容已成功添加!\n");
@@ -29,9 +29,9 @@ void announcementmanage()
 		FILE *fp;
 		printf("公告已成功清除，请输入重新编辑的内容\n");
 		printf("Announcement cleared, please enter the announcement you want to add.\n");
-		if(!readline1(content, sizeof(content))){printf("Too long\n"); getchar(); return;}
+		if(!readline1(content, sizeof(content))){printf("Too long\n"); backmenu(); return;}
         fp = fopen("filen.txt","w");
-        if(!fp){printf("cannot open file\n"); getchar(); return;}
+        if(!fp){printf("cannot open file\n"); backmenu(); return;}
 		fputs(content,fp);
 		printf("内容已成功添加!\n");
 		printf("Announcement added.\n");
@@ -39,6 +39,6 @@ void announcementmanage()
 	}
 	else printf("无效操作!\nInvalid operation.\n");
 	SetConsoleOutputCP(65001);
-	getchar();
+	backmenu();
 	return ;
 }
