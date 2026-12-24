@@ -1,43 +1,43 @@
 void announcementmanage()
 {
-	SetConsoleOutputCP(936);
+	
 	int temp;
 	char content[10000];
-	printf("ÇëÑ¡ÔñÄãĞèÒªµÄ²Ù×÷\n");
+	printf("è¯·é€‰æ‹©ä½ éœ€è¦çš„æ“ä½œ\n");
 	printf("Please enter the function number which you want to use.\n");
-	printf("1.Ìí¼Ó¹«¸æÄÚÈİ\n");
+	printf("1.æ·»åŠ å…¬å‘Šå†…å®¹\n");
 	printf("Add new announcement.\n");
-	printf("2.ÖØĞÂ±à¼­¹«¸æ\n");
+	printf("2.é‡æ–°ç¼–è¾‘å…¬å‘Š\n");
 	printf("Clear all announcements.\n");
-	scanf("%d",&temp);
+	temp = readnum();
 	if(temp==1)
 	{
 		FILE *fp;
-		fp = fopen("filen.txt","a");
-		printf("ÇëÊäÈëÄãĞèÒªÌí¼ÓµÄÄÚÈİ\n");
+		printf("è¯·è¾“å…¥ä½ éœ€è¦æ·»åŠ çš„å†…å®¹\n");
 		printf("Please enter the announcement.\n");
-		getchar();
-		gets(content);
+		if(!readline1(content, sizeof(content))){printf("Too long\n"); getchar(); return;}
+        fp = fopen("filen.txt","a");
+        if(!fp){printf("cannot open file\n"); getchar(); return;}
 		fprintf(fp,"\n");
 		fputs(content,fp);
-		printf("ÄÚÈİÒÑ³É¹¦Ìí¼Ó!\n");
+		printf("å†…å®¹å·²æˆåŠŸæ·»åŠ !\n");
 		printf("Announcement added.\n");
 		fclose(fp);
 	}
 	else if(temp==2)
 	{
 		FILE *fp;
-		fp = fopen("filen.txt","w");
-		printf("¹«¸æÒÑ³É¹¦Çå³ı£¬ÇëÊäÈëÖØĞÂ±à¼­µÄÄÚÈİ\n");
+		printf("å…¬å‘Šå·²æˆåŠŸæ¸…é™¤ï¼Œè¯·è¾“å…¥é‡æ–°ç¼–è¾‘çš„å†…å®¹\n");
 		printf("Announcement cleared, please enter the announcement you want to add.\n");
-		getchar();
-		gets(content);
+		if(!readline1(content, sizeof(content))){printf("Too long\n"); getchar(); return;}
+        fp = fopen("filen.txt","w");
+        if(!fp){printf("cannot open file\n"); getchar(); return;}
 		fputs(content,fp);
-		printf("ÄÚÈİÒÑ³É¹¦Ìí¼Ó!\n");
+		printf("å†…å®¹å·²æˆåŠŸæ·»åŠ !\n");
 		printf("Announcement added.\n");
 		fclose(fp);
 	}
-	else printf("ÎŞĞ§²Ù×÷!\nInvalid operation.\n");
+	else printf("æ— æ•ˆæ“ä½œ!\nInvalid operation.\n");
 	SetConsoleOutputCP(65001);
 	getchar();
 	return ;

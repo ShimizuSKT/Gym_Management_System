@@ -1,9 +1,6 @@
 void logwrite(char username[]){
-    freopen("log.txt","a",stdout);
-    //time_t tt;
-    //time(&tt);, ctime(&tt)
-    printf("login_username:%s\n", username);
-    //fclose(stdout);
-    freopen("CON","a",stdout);
-    return ;
+    FILE *fp = fopen("log.txt","a");
+    if(fp == NULL){printf("cannot open log.txt\n"); return;}
+    fprintf(fp,"login_username:%s\n", username);
+    fclose(fp);
 }

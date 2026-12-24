@@ -1,39 +1,34 @@
-#define rep(k, l, j) for (int k = l; k <= j; k++)
-int accountcheck(char *username,char *password)
+int accountcheck(char *username, char *password)
 {
-    FILE *fp;
-    char str[200];
-	/*
-	*��ֻ����ʽ���ļ�
-	*date.txt��ʽΪ ���û��� ���� ���м���һ�ո�����ѭ��
-	*/
-    if ((fp=fopen("date.txt","r"))==NULL)
-    {
-        printf("cannot open file\n");
+    FILE *fp = fopen("date.txt","r");
+    char ac[64], pw[64], str[256], temp;
+    if(fp == NULL){
+        printf("cannot open date.txt\n");
         exit(1);
-     }
-	/*
-	*�ж��˻��Ƿ����
-	*/
-	while(!feof(fp))
-	{
-		fscanf(fp,"%s",str);
-		if(strcmp(str,username)==0)//  ����û���
-		{
-			fscanf(fp,"%s",str);
-			if(strcmp(str,password)==0)
-			{
-				return 1;
-			}else
-			{
-				fclose(fp);
-				return 0;
-			}
-
-		}
-	fscanf(fp,"%s",str);
-
-	}
-	fclose(fp);
+    }
+    while(fgets(str, sizeof(str), fp)){
+        // 每行一对账号密码
+        if(sscanf(str,"%63s%63s %c", ac, pw, &temp) != 2) continue;
+        if(strcmp(ac, username) == 0){
+            fclose(fp);
+            return strcmp(pw, password) == 0;
+        }
+    }
+    fclose(fp);
     return -1;
+}
+
+int admincheck(char ac[]){
+    FILE *fp = fopen("admin.txt","r");
+    char str[256];
+    if(fp == NULL) return 0;
+    while(fgets(str, sizeof(str), fp)){
+        str[strcspn(str,"\r\n")] = 0;
+        if(strcmp(ac,str) == 0){
+            fclose(fp);
+            return 1;
+        }
+    }
+    fclose(fp);
+    return 0;
 }

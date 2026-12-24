@@ -1,62 +1,34 @@
 void statuschange(char username[]){
     printf("请输入您想要预定的场馆编号：\n");
     printf("Please enter the number of the stadium you want to reservate:\n");
-    int re, date;
-    scanf("%d", &re);
+    int re = readnum(), date;
     printf("请输入您想要预定的日期（1代表今天，2代表明天，3代表后天）：\n");
     printf("Please enter the date of your reservation(1 is today, 2 for tomorrow, 3 for the day after tomorrow):\n");
-    scanf("%d", &date);
-    getchar();
-    freopen("list.txt","r",stdin);
-    int number = 0;
+    date = readnum();
     char status[64][5];
-    scanf("%d", &number);
-    int gg = 0; char tt;
-    rep(i, 1, number){
-        gg = 0;
-        while(gg < 3){
-            scanf("%c", &tt);
-            if(tt != '\n'){
-                gg ++;
-                status[i][gg] = tt;
-            }
-        }
-    }
-    freopen("CON","r",stdin);
-    if(re > number){
-        printf("场馆不存在，预定失败，程序即将关闭\n");
-        printf("Stadium not exist.\n");
-        getchar();
-        system("cls");
-        return ;
-    }
+    int number = readlist(status);
+    if(number < 0) printf("list.txt error\n");
+    else if(re < 1 || re > number || date < 1 || date > 3)
+        printf("场馆或日期不存在\nInvalid stadium or date.\n");
     else if(status[re][date] == '0'){
-        printf("场馆可用，预定成功，程序即将关闭\n");
-        printf("Stadium available, reservation done.\n");
+        FILE *fp = fopen("mem.txt","a");
+        FILE *fp2 = fopen("statistics.txt","a");
         status[re][date] = '1';
-        freopen("mem.txt","a",stdout);
-        printf("%s %d\n", username, re);
-        freopen("CON","a",stdout);fclose(stdout);
-        freopen("statistics.txt","a",stdout);
-        printf("%d", re);
-        freopen("CON","a",stdout);
-    }
-    else{
-        printf("场馆不可用，预定失败，程序即将关闭\nStadium unavailable, reservation cancel.\n");
-        getchar();
-        system("cls");
-        return ;
-    }
-    freopen("list.txt","w",stdout);
-    printf("%d\n", number);
-    rep(i, 1, number){
-        rep(l, 1, 3){
-            printf("%c", status[i][l]);
+        if(!fp || !fp2 || !writelist(number,status)){
+            if(fp) fclose(fp);
+            if(fp2) fclose(fp2);
+            printf("Write failed.\n");
+            getchar();
+            return;
         }
-        printf("\n");
+        int a = fprintf(fp,"%s %d\n",username,re);
+        int b = fprintf(fp2,"\n%d",re);
+        int x = fclose(fp), y = fclose(fp2);
+        if(a < 0 || b < 0 || x || y) printf("场馆已锁定，记录写入失败\n");
+        else printf("场馆可用，预定成功\nStadium available, reservation done.\n");
+        getchar();
+        exit(0);
     }
-    freopen("CON","w",stdout);
+    else printf("场馆不可用，预定失败\nStadium unavailable, reservation cancel.\n");
     getchar();
-    system("cls");
-    exit(0);
 }
